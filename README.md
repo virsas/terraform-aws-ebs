@@ -19,13 +19,13 @@ A Terraform module for managing an [Amazon EBS volume](https://docs.aws.amazon.c
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 |
 
 ---
 
@@ -37,7 +37,7 @@ Create an encrypted `gp3` volume and attach it to a single instance:
 
 ```hcl
 module "ebs" {
-  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v3.0"
 
   name              = "vss-application-data"
   availability_zone = "eu-west-1a"
@@ -54,7 +54,7 @@ Create an `io2` volume with provisioned IOPS, encrypt it with a customer managed
 
 ```hcl
 module "ebs_shared" {
-  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v3.0"
 
   name              = "vss-application-shared"
   availability_zone = "eu-west-1a"
@@ -83,7 +83,7 @@ Restore a volume from an existing snapshot without attaching it to an instance:
 
 ```hcl
 module "ebs_restore" {
-  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v3.0"
 
   name              = "vss-application-restore"
   availability_zone = "eu-west-1b"
@@ -100,7 +100,7 @@ Manage only the account level encryption setting, as a replacement for the `terr
 
 ```hcl
 module "ebs_global" {
-  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-ebs.git?ref=v3.0"
 
   create_ebs        = false
   create_ebs_global = true
